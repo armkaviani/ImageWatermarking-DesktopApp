@@ -2,5 +2,12 @@ import tkinter as tk
 from tkinter import PhotoImage
 
 class ImageProcessing:
-    parent = tk.Tk()
-    parent.title("Watermark_App")
+    def __init__(self):
+        self.parent = tk.Tk()
+        self.parent.title("Watermark_App")
+        self.parent.configure(background="light blue")
+        self.parent.geometry("300x300+50+50")
+
+
+
+
