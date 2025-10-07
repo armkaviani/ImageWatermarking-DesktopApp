@@ -9,5 +9,7 @@ class ImageProcessing:
         self.parent.geometry("300x300+50+50")
 
 
-
+    def run(self):
+        self.parent.mainloop()
+    
 
