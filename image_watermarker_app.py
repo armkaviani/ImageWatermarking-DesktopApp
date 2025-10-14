@@ -28,6 +28,14 @@ class ImageWatermarker:
         if file_path:
             self.display_image(file_path)
 
+    def display_image(self, file_path):
+        self.image = Image.open(file_path)
+        self.image.thumbnail((400, 300))
+        self.photo = ImageTk.PhotoImage(self.image)
+
+        self.canvas.delete("all")  # Clear previous
+        self.canvas.create_image(200, 150, image=self.photo)  # Show image in center
+        self.canvas.image = self.photo 
 
 
 
