@@ -1,5 +1,6 @@
 import tkinter as tk
-from tkinter import PhotoImage
+from tkinter import PhotoImage, filedialog
+from PIL import Image, ImageTk
 
 class ImageWatermarker:
     def __init__(self):
@@ -7,16 +8,27 @@ class ImageWatermarker:
         self.parent.title("Watermark_App")
         self.parent.configure(background="light blue")
         self.parent.geometry("300x300+50+50")
+        self.image = None
+        self.photo = None
         
         tk.Button(self.parent,
                     text="Select Image!",     
                     width=10,
                     height=3,
                     bg="white",
-                    fg="black",).pack(padx=110, pady=110)
+                    fg="black",
+                    command=self.open_image).pack(padx=110, pady=110)
 
         self.canvas = tk.Canvas(self.parent, width=400, height=300, bg="white")
         self.canvas.pack(pady=10)
+
+    def open_image(self):
+        file_path = filedialog.askopenfilename(title="Select an Image", 
+                                           filetypes=[("Image files", "*.jpg;*.jpeg;*.png;*.bmp")])
+        if file_path:
+            self.display_image(file_path)
+
+
 
 
 
