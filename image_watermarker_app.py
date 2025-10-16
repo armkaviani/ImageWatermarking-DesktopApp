@@ -1,5 +1,5 @@
 import tkinter as tk
-from tkinter import PhotoImage, filedialog
+from tkinter import PhotoImage, filedialog, messagebox
 from PIL import Image, ImageTk
 
 class ImageWatermarker:
@@ -42,7 +42,12 @@ class ImageWatermarker:
         self.canvas.image = self.photo 
 
 
-
+    def add_watermark(self):
+        if not self.image:
+            messagebox.showerror("Error", "No image selecte!")
+            return
+        
+        
 
     def run(self):
         self.parent.mainloop()
