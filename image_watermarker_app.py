@@ -44,10 +44,15 @@ class ImageWatermarker:
 
     def add_watermark(self):
         if not self.image:
-            messagebox.showerror("Error", "No image selecte!")
+            messagebox.showerror("Error", "No image select!")
             return
         
+        text = self.text_entry.get().strip()
+        if not text:
+            messagebox.showerror("Error", "Enter watermark text!")
+
         
+
 
     def run(self):
         self.parent.mainloop()
