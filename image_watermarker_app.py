@@ -1,6 +1,6 @@
 import tkinter as tk
 from tkinter import PhotoImage, filedialog, messagebox
-from PIL import Image, ImageTk
+from PIL import Image, ImageTk, ImageDraw, ImageFont
 
 class ImageWatermarker:
     def __init__(self):
@@ -50,6 +50,10 @@ class ImageWatermarker:
         text = self.text_entry.get().strip()
         if not text:
             messagebox.showerror("Error", "Enter watermark text!")
+
+        watermark_image = self.image.copy()
+        draw = ImageDraw.Draw(watermark_image)
+        font = ImageFont.load_default()
 
         
 
