@@ -22,6 +22,10 @@ class ImageWatermarker:
         self.canvas = tk.Canvas(self.parent, width=400, height=300, bg="white")
         self.canvas.pack(pady=10)
 
+        self.text_entry = tk.Entry(self.parent, width=40)
+        self.text_entry.pack(pady=5)
+        self.text_entry.insert(0, "Enter watermark text")
+
     def open_image(self):
         file_path = filedialog.askopenfilename(title="Select an Image", 
                                            filetypes=[("Image files", "*.jpg;*.jpeg;*.png;*.bmp")])
