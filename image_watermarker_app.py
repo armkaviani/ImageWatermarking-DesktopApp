@@ -13,47 +13,44 @@ class ImageWatermarker:
         
         tk.Button(self.parent,
                     text="Select Image!",     
-                    width=10,
-                    height=3,
+                    width=15,
+                    height=2,
                     bg="white",
                     fg="black",
                     command=self.open_image).pack(padx=110, pady=110)
 
-        self.canvas = tk.Canvas(self.parent, width=400, height=300, bg="white")
-        self.canvas.pack(pady=10)
-
-        self.text_entry = tk.Entry(self.parent, width=40)
-        self.text_entry.pack(pady=5)
-        self.text_entry.insert(0, "Enter watermark text")
 
     def open_image(self):
         file_path = filedialog.askopenfilename(title="Select an Image", 
                                            filetypes=[("Image files", "*.jpg;*.jpeg;*.png;*.bmp")])
         if file_path:
+            self.image = Image.open(file_path)
             self.display_image(file_path)
 
     def display_image(self, file_path):
-        self.image = Image.open(file_path)
-        self.image.thumbnail((400, 300))
-        self.photo = ImageTk.PhotoImage(self.image)
+        new_window = tk.Toplevel(self.parent)  # Create a new window
+        new_window.title("Add Watermark")
+        new_window.geometry("700x600")  
 
-        self.canvas.delete("all")  # Clear previous
-        self.canvas.create_image(200, 150, image=self.photo)  # Show image in center
-        self.canvas.image = self.photo 
+        image_copy = self.image.copy()
+        image_copy.thumbnail((600, 400))
+        self.tk_image = ImageTk.PhotoImage(image_copy)
 
 
-    def add_watermark(self):
-        if not self.image:
-            messagebox.showerror("Error", "No image select!")
-            return
-        
-        text = self.text_entry.get().strip()
-        if not text:
-            messagebox.showerror("Error", "Enter watermark text!")
+        canvas = tk.Canvas(new_window, width=600, height=400, bg="white")
+        canvas.pack(pady=10)
+        canvas.create_image(300, 200, image=self.tk_image)
+        canvas.image = self.tk_image  # keep reference
 
-        watermark_image = self.image.copy()
-        draw = ImageDraw.Draw(watermark_image)
-        font = ImageFont.load_default()
+        # --- Entry for text watermark ---
+        text_entry = tk.Entry(new_window, width=40)
+        text_entry.pack(pady=10)
+        text_entry.insert(0, "Enter watermark text") 
+
+
+    
+
+
 
         
 
