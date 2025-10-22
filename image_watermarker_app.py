@@ -59,6 +59,10 @@ class ImageWatermarker:
             font = ImageFont.load_default()
             textwidth, textheight = draw.textsize(text, font)
 
+            x = watermarked.width - textwidth - 10
+            y = watermarked.height - textheight - 10
+            draw.text((x, y), text, font=font, fill=(255, 255, 255, 128))
+
 
         
 
