@@ -54,6 +54,10 @@ class ImageWatermarker:
                 messagebox.showerror("Error", "Enter watermark text!")
                 return
 
+            watermarked = image_copy.copy()
+            draw = ImageDraw.Draw(watermarked)
+            font = ImageFont.load_default()
+            textwidth, textheight = draw.textsize(text, font)
 
 
         
