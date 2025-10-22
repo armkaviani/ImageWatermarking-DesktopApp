@@ -48,7 +48,11 @@ class ImageWatermarker:
         text_entry.insert(0, "Enter watermark text") 
 
 
-    
+        def add_watermark():
+            text = text_entry.get().strip()
+            if not text:
+                messagebox.showerror("Error", "Enter watermark text!")
+                return
 
 
 
