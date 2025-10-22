@@ -57,7 +57,9 @@ class ImageWatermarker:
             watermarked = image_copy.copy()
             draw = ImageDraw.Draw(watermarked)
             font = ImageFont.load_default()
-            textwidth, textheight = draw.textsize(text, font)
+            bbox = draw.textbbox((0, 0), text, font=font)
+            textwidth = bbox[2] - bbox[0]
+            textheight = bbox[3] - bbox[1]
 
             x = watermarked.width - textwidth - 10
             y = watermarked.height - textheight - 10
