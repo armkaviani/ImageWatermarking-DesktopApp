@@ -63,7 +63,10 @@ class ImageWatermarker:
             y = watermarked.height - textheight - 10
             draw.text((x, y), text, font=font, fill=(255, 255, 255, 128))
 
-
+            new_image = ImageTk.PhotoImage(watermarked)
+            canvas.delete("all")
+            canvas.create_image(300, 200, image=new_image)
+            canvas.image = new_image
         
 
 
