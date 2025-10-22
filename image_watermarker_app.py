@@ -1,5 +1,5 @@
 import tkinter as tk
-from tkinter import PhotoImage, filedialog, messagebox
+from tkinter import filedialog, messagebox
 from PIL import Image, ImageTk, ImageDraw, ImageFont
 
 class ImageWatermarker:
@@ -67,8 +67,21 @@ class ImageWatermarker:
             canvas.delete("all")
             canvas.create_image(300, 200, image=new_image)
             canvas.image = new_image
-        
 
+            save_image = messagebox.askyesno("Save", "Do you want to save the watermarked image?")
+            if save_image:
+                save_path = filedialog.asksaveasfilename(defaultextension=".png", filetypes=[("PNG Files", "*.png"), ("JPEG Files", "*.jpg;*.jpeg")])
+                if save_path:
+                    watermarked.save(save_path)
+                    messagebox.showinfo("Saved", f"Image saved at:\n{save_path}")
+
+        tk.Button(
+            new_window,
+            text="Add Watermark",
+            bg="green",
+            fg="white",
+            width=20,
+            command=add_watermark).pack(pady=10)
 
     def run(self):
         self.parent.mainloop()
